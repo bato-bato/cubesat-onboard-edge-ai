@@ -13,9 +13,9 @@ dist/
 build/
 
 # Large data, rasters, and model weights (keep repo lightweight)
-data/
-checkpoints/
-artifacts/
+/data/
+/checkpoints/
+/artifacts/
 *.tif
 *.tiff
 *.jp2
