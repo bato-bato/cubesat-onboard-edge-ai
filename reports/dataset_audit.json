@@ -10,12 +10,12 @@
   "swir_cirrus_excluded": true,
   "patch_size": 256,
   "vietnam_excluded_from_train_val_test": true,
-  "total_samples": 404,
+  "total_samples": 450,
   "split_counts": {
     "train": 240,
     "test": 80,
-    "val": 60,
-    "vietnam_replay": 24
+    "vietnam_replay": 70,
+    "val": 60
   },
   "per_split_class_ratios": {
     "test": {
@@ -43,12 +43,12 @@
       "total_cloud_mean": 0.4268
     },
     "vietnam_replay": {
-      "count": 24,
-      "clear_mean": 0.4812,
-      "thick_cloud_mean": 0.2952,
-      "thin_cloud_mean": 0.1452,
-      "cloud_shadow_mean": 0.0784,
-      "total_cloud_mean": 0.4404
+      "count": 70,
+      "clear_mean": 0.5818,
+      "thick_cloud_mean": 0.2331,
+      "thin_cloud_mean": 0.1148,
+      "cloud_shadow_mean": 0.0703,
+      "total_cloud_mean": 0.3479
     }
   },
   "reflectance_summary_50_sample_audit": {

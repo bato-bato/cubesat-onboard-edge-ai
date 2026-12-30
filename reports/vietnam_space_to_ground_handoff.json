@@ -1,0 +1,1128 @@
+{
+  "schema_version": "1.0.0",
+  "mission_id": "VN-14D-REPLAY",
+  "generated_at_utc": "2026-12-30T07:54:43.362972Z",
+  "ground_station": "Hanoi-GS",
+  "records": [
+    {
+      "scene_id": "ROI_00681__20190926T032539_20190926T033850_T48QWJ",
+      "captured_at_utc": "2026-07-01T03:00:00Z",
+      "bbox_wgs84": [
+        105.7649,
+        20.9736,
+        105.8649,
+        21.0736
+      ],
+      "predicted_cloud_fraction": 0.9317,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_00681__20191125T033049_20191125T033047_T48QWJ",
+      "captured_at_utc": "2026-07-01T07:42:51.428571Z",
+      "bbox_wgs84": [
+        105.7649,
+        20.9736,
+        105.8649,
+        21.0736
+      ],
+      "predicted_cloud_fraction": 0.0115,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-003"
+    },
+    {
+      "scene_id": "ROI_00681__20200223T032739_20200223T033624_T48QWJ",
+      "captured_at_utc": "2026-07-01T12:25:42.857143Z",
+      "bbox_wgs84": [
+        105.7649,
+        20.9736,
+        105.8649,
+        21.0736
+      ],
+      "predicted_cloud_fraction": 0.7728,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_00681__20200423T032529_20200423T033707_T48QWJ",
+      "captured_at_utc": "2026-07-01T17:08:34.285714Z",
+      "bbox_wgs84": [
+        105.7649,
+        20.9736,
+        105.8649,
+        21.0736
+      ],
+      "predicted_cloud_fraction": 0.9855,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_00681__20200622T032539_20200622T033715_T48QWJ",
+      "captured_at_utc": "2026-07-01T21:51:25.714286Z",
+      "bbox_wgs84": [
+        105.7649,
+        20.9736,
+        105.8649,
+        21.0736
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-004"
+    },
+    {
+      "scene_id": "ROI_00762__20190526T031549_20190526T032742_T48QXJ",
+      "captured_at_utc": "2026-07-02T02:34:17.142857Z",
+      "bbox_wgs84": [
+        106.5889,
+        20.8505,
+        106.6889,
+        20.9505
+      ],
+      "predicted_cloud_fraction": 0.503,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-013"
+    },
+    {
+      "scene_id": "ROI_00762__20190705T031549_20190705T032945_T48QXJ",
+      "captured_at_utc": "2026-07-02T07:17:08.571429Z",
+      "bbox_wgs84": [
+        106.5889,
+        20.8505,
+        106.6889,
+        20.9505
+      ],
+      "predicted_cloud_fraction": 0.7312,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_00762__20190923T031539_20190923T033131_T48QXJ",
+      "captured_at_utc": "2026-07-02T12:00:00Z",
+      "bbox_wgs84": [
+        106.5889,
+        20.8505,
+        106.6889,
+        20.9505
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-005"
+    },
+    {
+      "scene_id": "ROI_00762__20200619T031539_20200619T033210_T48QXJ",
+      "captured_at_utc": "2026-07-02T16:42:51.428571Z",
+      "bbox_wgs84": [
+        106.5889,
+        20.8505,
+        106.6889,
+        20.9505
+      ],
+      "predicted_cloud_fraction": 0.269,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-010"
+    },
+    {
+      "scene_id": "ROI_00762__20200714T031541_20200714T032123_T48QXJ",
+      "captured_at_utc": "2026-07-02T21:25:42.857143Z",
+      "bbox_wgs84": [
+        106.5889,
+        20.8505,
+        106.6889,
+        20.9505
+      ],
+      "predicted_cloud_fraction": 0.4209,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-011"
+    },
+    {
+      "scene_id": "ROI_01081__20181222T032131_20181222T032743_T48QYD",
+      "captured_at_utc": "2026-07-03T02:08:34.285714Z",
+      "bbox_wgs84": [
+        107.2629,
+        16.5307,
+        107.3629,
+        16.6307
+      ],
+      "predicted_cloud_fraction": 0.2177,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-006"
+    },
+    {
+      "scene_id": "ROI_01081__20190406T031549_20190406T032806_T48QYD",
+      "captured_at_utc": "2026-07-03T06:51:25.714286Z",
+      "bbox_wgs84": [
+        107.2629,
+        16.5307,
+        107.3629,
+        16.6307
+      ],
+      "predicted_cloud_fraction": 0.7909,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_01081__20190908T031541_20190908T031647_T48QYD",
+      "captured_at_utc": "2026-07-03T11:34:17.142857Z",
+      "bbox_wgs84": [
+        107.2629,
+        16.5307,
+        107.3629,
+        16.6307
+      ],
+      "predicted_cloud_fraction": 0.0198,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-008"
+    },
+    {
+      "scene_id": "ROI_01081__20191127T032051_20191127T032705_T48QYD",
+      "captured_at_utc": "2026-07-03T16:17:08.571429Z",
+      "bbox_wgs84": [
+        107.2629,
+        16.5307,
+        107.3629,
+        16.6307
+      ],
+      "predicted_cloud_fraction": 0.9379,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_01081__20200729T031539_20200729T032541_T48QYD",
+      "captured_at_utc": "2026-07-03T21:00:00Z",
+      "bbox_wgs84": [
+        107.2629,
+        16.5307,
+        107.3629,
+        16.6307
+      ],
+      "predicted_cloud_fraction": 0.1021,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-009"
+    },
+    {
+      "scene_id": "ROI_01212__20190317T031539_20190317T033028_T48PXS",
+      "captured_at_utc": "2026-07-04T01:42:51.428571Z",
+      "bbox_wgs84": [
+        106.2844,
+        10.13,
+        106.3844,
+        10.23
+      ],
+      "predicted_cloud_fraction": 0.608,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_01212__20190516T031549_20190516T033249_T48PXS",
+      "captured_at_utc": "2026-07-04T06:25:42.857143Z",
+      "bbox_wgs84": [
+        106.2844,
+        10.13,
+        106.3844,
+        10.23
+      ],
+      "predicted_cloud_fraction": 0.9584,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_01212__20190804T031549_20190804T032944_T48PXS",
+      "captured_at_utc": "2026-07-04T11:08:34.285714Z",
+      "bbox_wgs84": [
+        106.2844,
+        10.13,
+        106.3844,
+        10.23
+      ],
+      "predicted_cloud_fraction": 0.983,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_01212__20190908T031541_20190908T031647_T48PXS",
+      "captured_at_utc": "2026-07-04T15:51:25.714286Z",
+      "bbox_wgs84": [
+        106.2844,
+        10.13,
+        106.3844,
+        10.23
+      ],
+      "predicted_cloud_fraction": 0.9721,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_01212__20200106T032121_20200106T032732_T48PXS",
+      "captured_at_utc": "2026-07-04T20:34:17.142857Z",
+      "bbox_wgs84": [
+        106.2844,
+        10.13,
+        106.3844,
+        10.23
+      ],
+      "predicted_cloud_fraction": 0.0011,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-012"
+    },
+    {
+      "scene_id": "ROI_01365__20190722T030549_20190722T031745_T48PZV",
+      "captured_at_utc": "2026-07-05T01:17:08.571429Z",
+      "bbox_wgs84": [
+        108.6898,
+        13.0382,
+        108.7898,
+        13.1382
+      ],
+      "predicted_cloud_fraction": 0.5447,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-021"
+    },
+    {
+      "scene_id": "ROI_01365__20190831T030549_20190831T031954_T48PZV",
+      "captured_at_utc": "2026-07-05T06:00:00Z",
+      "bbox_wgs84": [
+        108.6898,
+        13.0382,
+        108.7898,
+        13.1382
+      ],
+      "predicted_cloud_fraction": 0.1834,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-014"
+    },
+    {
+      "scene_id": "ROI_01365__20191005T030601_20191005T030740_T49PBQ",
+      "captured_at_utc": "2026-07-05T10:42:51.428571Z",
+      "bbox_wgs84": [
+        108.6898,
+        13.0382,
+        108.7898,
+        13.1382
+      ],
+      "predicted_cloud_fraction": 0.7922,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_01365__20200113T031101_20200113T031530_T49PBQ",
+      "captured_at_utc": "2026-07-05T15:25:42.857143Z",
+      "bbox_wgs84": [
+        108.6898,
+        13.0382,
+        108.7898,
+        13.1382
+      ],
+      "predicted_cloud_fraction": 0.3501,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-014"
+    },
+    {
+      "scene_id": "ROI_01365__20200313T030541_20200313T031139_T49PBQ",
+      "captured_at_utc": "2026-07-05T20:08:34.285714Z",
+      "bbox_wgs84": [
+        108.6898,
+        13.0382,
+        108.7898,
+        13.1382
+      ],
+      "predicted_cloud_fraction": 0.0394,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-016"
+    },
+    {
+      "scene_id": "ROI_10043__20200101T032129_20200101T032415_T48PWR",
+      "captured_at_utc": "2026-07-06T00:51:25.714286Z",
+      "bbox_wgs84": [
+        105.6449,
+        9.2365,
+        105.7449,
+        9.3365
+      ],
+      "predicted_cloud_fraction": 0.0122,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-015"
+    },
+    {
+      "scene_id": "ROI_10043__20200116T032051_20200116T032705_T48PWR",
+      "captured_at_utc": "2026-07-06T05:34:17.142857Z",
+      "bbox_wgs84": [
+        105.6449,
+        9.2365,
+        105.7449,
+        9.3365
+      ],
+      "predicted_cloud_fraction": 0.0363,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-017"
+    },
+    {
+      "scene_id": "ROI_10043__20200331T031539_20200331T032731_T48PWR",
+      "captured_at_utc": "2026-07-06T10:17:08.571429Z",
+      "bbox_wgs84": [
+        105.6449,
+        9.2365,
+        105.7449,
+        9.3365
+      ],
+      "predicted_cloud_fraction": 0.4775,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-019"
+    },
+    {
+      "scene_id": "ROI_10043__20200510T031539_20200510T033310_T48PWR",
+      "captured_at_utc": "2026-07-06T15:00:00Z",
+      "bbox_wgs84": [
+        105.6449,
+        9.2365,
+        105.7449,
+        9.3365
+      ],
+      "predicted_cloud_fraction": 0.1844,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-017"
+    },
+    {
+      "scene_id": "ROI_10043__20200729T031539_20200729T032541_T48PWR",
+      "captured_at_utc": "2026-07-06T19:42:51.428571Z",
+      "bbox_wgs84": [
+        105.6449,
+        9.2365,
+        105.7449,
+        9.3365
+      ],
+      "predicted_cloud_fraction": 0.9729,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10044__20190106T032129_20190106T033238_T48PWS",
+      "captured_at_utc": "2026-07-07T00:25:42.857143Z",
+      "bbox_wgs84": [
+        105.2351,
+        10.0637,
+        105.3351,
+        10.1637
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-018"
+    },
+    {
+      "scene_id": "ROI_10044__20190521T031541_20190521T033512_T48PWS",
+      "captured_at_utc": "2026-07-07T05:08:34.285714Z",
+      "bbox_wgs84": [
+        105.2351,
+        10.0637,
+        105.3351,
+        10.1637
+      ],
+      "predicted_cloud_fraction": 0.5907,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-022"
+    },
+    {
+      "scene_id": "ROI_10044__20190705T031549_20190705T032945_T48PWS",
+      "captured_at_utc": "2026-07-07T09:51:25.714286Z",
+      "bbox_wgs84": [
+        105.2351,
+        10.0637,
+        105.3351,
+        10.1637
+      ],
+      "predicted_cloud_fraction": 0.334,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-020"
+    },
+    {
+      "scene_id": "ROI_10044__20200101T032129_20200101T032415_T48PWS",
+      "captured_at_utc": "2026-07-07T14:34:17.142857Z",
+      "bbox_wgs84": [
+        105.2351,
+        10.0637,
+        105.3351,
+        10.1637
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-020"
+    },
+    {
+      "scene_id": "ROI_10044__20200510T031539_20200510T033310_T48PWS",
+      "captured_at_utc": "2026-07-07T19:17:08.571429Z",
+      "bbox_wgs84": [
+        105.2351,
+        10.0637,
+        105.3351,
+        10.1637
+      ],
+      "predicted_cloud_fraction": 0.7247,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10049__20190413T030549_20190413T032053_T48PYT",
+      "captured_at_utc": "2026-07-08T00:00:00Z",
+      "bbox_wgs84": [
+        107.225,
+        11.3456,
+        107.325,
+        11.4456
+      ],
+      "predicted_cloud_fraction": 0.9343,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10049__20191119T031019_20191119T031219_T48PYT",
+      "captured_at_utc": "2026-07-08T04:42:51.428571Z",
+      "bbox_wgs84": [
+        107.225,
+        11.3456,
+        107.325,
+        11.4456
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-023"
+    },
+    {
+      "scene_id": "ROI_10049__20191219T031129_20191219T032106_T48PYT",
+      "captured_at_utc": "2026-07-08T09:25:42.857143Z",
+      "bbox_wgs84": [
+        107.225,
+        11.3456,
+        107.325,
+        11.4456
+      ],
+      "predicted_cloud_fraction": 0.0094,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-023"
+    },
+    {
+      "scene_id": "ROI_10049__20200507T030539_20200507T032046_T48PYT",
+      "captured_at_utc": "2026-07-08T14:08:34.285714Z",
+      "bbox_wgs84": [
+        107.225,
+        11.3456,
+        107.325,
+        11.4456
+      ],
+      "predicted_cloud_fraction": 0.5866,
+      "onboard_decision": "dropped_buffer_overflow",
+      "recommended_ground_action": "retry_capture",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10049__20200606T030549_20200606T032050_T48PYT",
+      "captured_at_utc": "2026-07-08T18:51:25.714286Z",
+      "bbox_wgs84": [
+        107.225,
+        11.3456,
+        107.325,
+        11.4456
+      ],
+      "predicted_cloud_fraction": 0.2986,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-026"
+    },
+    {
+      "scene_id": "ROI_10054__20190128T031001_20190128T031602_T48PYA",
+      "captured_at_utc": "2026-07-08T23:34:17.142857Z",
+      "bbox_wgs84": [
+        107.5083,
+        14.1181,
+        107.6083,
+        14.2181
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-025"
+    },
+    {
+      "scene_id": "ROI_10054__20190523T030549_20190523T031159_T48PYA",
+      "captured_at_utc": "2026-07-09T04:17:08.571429Z",
+      "bbox_wgs84": [
+        107.5083,
+        14.1181,
+        107.6083,
+        14.2181
+      ],
+      "predicted_cloud_fraction": 0.1603,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-026"
+    },
+    {
+      "scene_id": "ROI_10054__20191015T030701_20191015T030849_T48PYA",
+      "captured_at_utc": "2026-07-09T09:00:00Z",
+      "bbox_wgs84": [
+        107.5083,
+        14.1181,
+        107.6083,
+        14.2181
+      ],
+      "predicted_cloud_fraction": 0.356,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-031"
+    },
+    {
+      "scene_id": "ROI_10054__20200412T030541_20200412T031142_T48PYA",
+      "captured_at_utc": "2026-07-09T13:42:51.428571Z",
+      "bbox_wgs84": [
+        107.5083,
+        14.1181,
+        107.6083,
+        14.2181
+      ],
+      "predicted_cloud_fraction": 0.3439,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-029"
+    },
+    {
+      "scene_id": "ROI_10054__20200721T030551_20200721T032154_T48PYA",
+      "captured_at_utc": "2026-07-09T18:25:42.857143Z",
+      "bbox_wgs84": [
+        107.5083,
+        14.1181,
+        107.6083,
+        14.2181
+      ],
+      "predicted_cloud_fraction": 0.7767,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10061__20190518T030551_20190518T031147_T49PBQ",
+      "captured_at_utc": "2026-07-09T23:08:34.285714Z",
+      "bbox_wgs84": [
+        108.9243,
+        12.8065,
+        109.0243,
+        12.9065
+      ],
+      "predicted_cloud_fraction": 0.0013,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-028"
+    },
+    {
+      "scene_id": "ROI_10061__20190627T030551_20190627T031908_T49PBQ",
+      "captured_at_utc": "2026-07-10T03:51:25.714286Z",
+      "bbox_wgs84": [
+        108.9243,
+        12.8065,
+        109.0243,
+        12.9065
+      ],
+      "predicted_cloud_fraction": 0.4496,
+      "onboard_decision": "dropped_buffer_overflow",
+      "recommended_ground_action": "retry_capture",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10061__20190915T030541_20190915T030726_T49PBQ",
+      "captured_at_utc": "2026-07-10T08:34:17.142857Z",
+      "bbox_wgs84": [
+        108.9243,
+        12.8065,
+        109.0243,
+        12.9065
+      ],
+      "predicted_cloud_fraction": 0.698,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10061__20191224T031131_20191224T032211_T49PBQ",
+      "captured_at_utc": "2026-07-10T13:17:08.571429Z",
+      "bbox_wgs84": [
+        108.9243,
+        12.8065,
+        109.0243,
+        12.9065
+      ],
+      "predicted_cloud_fraction": 0.045,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-029"
+    },
+    {
+      "scene_id": "ROI_10061__20200517T030539_20200517T031714_T49PBQ",
+      "captured_at_utc": "2026-07-10T18:00:00Z",
+      "bbox_wgs84": [
+        108.9243,
+        12.8065,
+        109.0243,
+        12.9065
+      ],
+      "predicted_cloud_fraction": 0.6209,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10063__20190408T030541_20190408T031145_T49PBR",
+      "captured_at_utc": "2026-07-10T22:42:51.428571Z",
+      "bbox_wgs84": [
+        108.9318,
+        14.0884,
+        109.0318,
+        14.1884
+      ],
+      "predicted_cloud_fraction": 0.0444,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-030"
+    },
+    {
+      "scene_id": "ROI_10063__20190428T030551_20190428T032153_T49PBR",
+      "captured_at_utc": "2026-07-11T03:25:42.857143Z",
+      "bbox_wgs84": [
+        108.9318,
+        14.0884,
+        109.0318,
+        14.1884
+      ],
+      "predicted_cloud_fraction": 0.4958,
+      "onboard_decision": "dropped_buffer_overflow",
+      "recommended_ground_action": "retry_capture",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10063__20190831T030549_20190831T031954_T49PBR",
+      "captured_at_utc": "2026-07-11T08:08:34.285714Z",
+      "bbox_wgs84": [
+        108.9318,
+        14.0884,
+        109.0318,
+        14.1884
+      ],
+      "predicted_cloud_fraction": 0.5658,
+      "onboard_decision": "dropped_buffer_overflow",
+      "recommended_ground_action": "retry_capture",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10063__20200118T031039_20200118T031312_T49PBR",
+      "captured_at_utc": "2026-07-11T12:51:25.714286Z",
+      "bbox_wgs84": [
+        108.9318,
+        14.0884,
+        109.0318,
+        14.1884
+      ],
+      "predicted_cloud_fraction": 0.24,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-031"
+    },
+    {
+      "scene_id": "ROI_10063__20200606T030549_20200606T032050_T49PBR",
+      "captured_at_utc": "2026-07-11T17:34:17.142857Z",
+      "bbox_wgs84": [
+        108.9318,
+        14.0884,
+        109.0318,
+        14.1884
+      ],
+      "predicted_cloud_fraction": 0.004,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-033"
+    },
+    {
+      "scene_id": "ROI_10081__20190628T032549_20190628T034014_T48QVJ",
+      "captured_at_utc": "2026-07-11T22:17:08.571429Z",
+      "bbox_wgs84": [
+        104.7133,
+        21.2507,
+        104.8133,
+        21.3507
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-032"
+    },
+    {
+      "scene_id": "ROI_10081__20190812T032541_20190812T034046_T48QVJ",
+      "captured_at_utc": "2026-07-12T03:00:00Z",
+      "bbox_wgs84": [
+        104.7133,
+        21.2507,
+        104.8133,
+        21.3507
+      ],
+      "predicted_cloud_fraction": 0.7656,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10081__20190911T032541_20190911T032633_T48QVJ",
+      "captured_at_utc": "2026-07-12T07:42:51.428571Z",
+      "bbox_wgs84": [
+        104.7133,
+        21.2507,
+        104.8133,
+        21.3507
+      ],
+      "predicted_cloud_fraction": 0.7406,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10081__20200612T032539_20200612T033918_T48QVJ",
+      "captured_at_utc": "2026-07-12T12:25:42.857143Z",
+      "bbox_wgs84": [
+        104.7133,
+        21.2507,
+        104.8133,
+        21.3507
+      ],
+      "predicted_cloud_fraction": 0.0066,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-033"
+    },
+    {
+      "scene_id": "ROI_10081__20200707T032541_20200707T033808_T48QVJ",
+      "captured_at_utc": "2026-07-12T17:08:34.285714Z",
+      "bbox_wgs84": [
+        104.7133,
+        21.2507,
+        104.8133,
+        21.3507
+      ],
+      "predicted_cloud_fraction": 0.207,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-034"
+    },
+    {
+      "scene_id": "ROI_10088__20190628T032549_20190628T034014_T48QWJ",
+      "captured_at_utc": "2026-07-12T21:51:25.714286Z",
+      "bbox_wgs84": [
+        105.5052,
+        21.2972,
+        105.6052,
+        21.3972
+      ],
+      "predicted_cloud_fraction": 0.0,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-034"
+    },
+    {
+      "scene_id": "ROI_10088__20190812T032541_20190812T034046_T48QWJ",
+      "captured_at_utc": "2026-07-13T02:34:17.142857Z",
+      "bbox_wgs84": [
+        105.5052,
+        21.2972,
+        105.6052,
+        21.3972
+      ],
+      "predicted_cloud_fraction": 0.8969,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10088__20191011T032651_20191011T034152_T48QWJ",
+      "captured_at_utc": "2026-07-13T07:17:08.571429Z",
+      "bbox_wgs84": [
+        105.5052,
+        21.2972,
+        105.6052,
+        21.3972
+      ],
+      "predicted_cloud_fraction": 0.3764,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-035"
+    },
+    {
+      "scene_id": "ROI_10088__20200607T032541_20200607T033806_T48QWJ",
+      "captured_at_utc": "2026-07-13T12:00:00Z",
+      "bbox_wgs84": [
+        105.5052,
+        21.2972,
+        105.6052,
+        21.3972
+      ],
+      "predicted_cloud_fraction": 0.0007,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-035"
+    },
+    {
+      "scene_id": "ROI_10088__20200622T032539_20200622T033715_T48QWJ",
+      "captured_at_utc": "2026-07-13T16:42:51.428571Z",
+      "bbox_wgs84": [
+        105.5052,
+        21.2972,
+        105.6052,
+        21.3972
+      ],
+      "predicted_cloud_fraction": 0.039,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-036"
+    },
+    {
+      "scene_id": "ROI_10895__20190305T032621_20190305T033957_T48QVG",
+      "captured_at_utc": "2026-07-13T21:25:42.857143Z",
+      "bbox_wgs84": [
+        104.3215,
+        19.2272,
+        104.4215,
+        19.3272
+      ],
+      "predicted_cloud_fraction": 0.1152,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-036"
+    },
+    {
+      "scene_id": "ROI_10895__20190603T032541_20190603T033028_T48QVG",
+      "captured_at_utc": "2026-07-14T02:08:34.285714Z",
+      "bbox_wgs84": [
+        104.3215,
+        19.2272,
+        104.4215,
+        19.3272
+      ],
+      "predicted_cloud_fraction": 0.8859,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10895__20191130T033111_20191130T033729_T48QVG",
+      "captured_at_utc": "2026-07-14T06:51:25.714286Z",
+      "bbox_wgs84": [
+        104.3215,
+        19.2272,
+        104.4215,
+        19.3272
+      ],
+      "predicted_cloud_fraction": 0.1916,
+      "onboard_decision": "dropped_buffer_overflow",
+      "recommended_ground_action": "retry_capture",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    },
+    {
+      "scene_id": "ROI_10895__20200428T032541_20200428T033028_T48QVG",
+      "captured_at_utc": "2026-07-14T11:34:17.142857Z",
+      "bbox_wgs84": [
+        104.3215,
+        19.2272,
+        104.4215,
+        19.3272
+      ],
+      "predicted_cloud_fraction": 0.0191,
+      "onboard_decision": "downlink",
+      "recommended_ground_action": "optical_ready",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": "HN-PASS-037"
+    },
+    {
+      "scene_id": "ROI_10895__20200627T032541_20200627T033031_T48QVG",
+      "captured_at_utc": "2026-07-14T16:17:08.571429Z",
+      "bbox_wgs84": [
+        104.3215,
+        19.2272,
+        104.4215,
+        19.3272
+      ],
+      "predicted_cloud_fraction": 0.7518,
+      "onboard_decision": "discard",
+      "recommended_ground_action": "sar_fallback",
+      "model_variant": "mobilenetv2_lite_unet_static_int8",
+      "policy": "edge_ai_priority",
+      "pass_id": null
+    }
+  ]
+}
