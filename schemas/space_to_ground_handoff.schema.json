@@ -1,0 +1,139 @@
+{
+  "$defs": {
+    "SpaceToGroundHandoffRecord": {
+      "description": "Per-scene metadata emitted by onboard screening for ground-segment tasking.\n\nConsumed by sister repository `vietflood-sar-optical`: when `recommended_ground_action`\nis `sar_fallback`, the ground pipeline automatically prioritizes Sentinel-1 SAR inference.",
+      "properties": {
+        "scene_id": {
+          "minLength": 3,
+          "title": "Scene Id",
+          "type": "string"
+        },
+        "captured_at_utc": {
+          "format": "date-time",
+          "title": "Captured At Utc",
+          "type": "string"
+        },
+        "bbox_wgs84": {
+          "description": "[min_lon, min_lat, max_lon, max_lat] in WGS84 degrees.",
+          "maxItems": 4,
+          "minItems": 4,
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "title": "Bbox Wgs84",
+          "type": "array"
+        },
+        "predicted_cloud_fraction": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Predicted Cloud Fraction",
+          "type": "number"
+        },
+        "onboard_decision": {
+          "enum": [
+            "downlink",
+            "discard",
+            "dropped_buffer_overflow"
+          ],
+          "title": "Onboard Decision",
+          "type": "string"
+        },
+        "recommended_ground_action": {
+          "enum": [
+            "optical_ready",
+            "sar_fallback",
+            "retry_capture"
+          ],
+          "title": "Recommended Ground Action",
+          "type": "string"
+        },
+        "model_variant": {
+          "description": "e.g. tiny_unet_int8_onnx",
+          "title": "Model Variant",
+          "type": "string"
+        },
+        "policy": {
+          "enum": [
+            "no_filter",
+            "heuristic",
+            "edge_ai_priority"
+          ],
+          "title": "Policy",
+          "type": "string"
+        },
+        "pass_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Assigned Hanoi downlink pass ID.",
+          "title": "Pass Id"
+        }
+      },
+      "required": [
+        "scene_id",
+        "captured_at_utc",
+        "bbox_wgs84",
+        "predicted_cloud_fraction",
+        "onboard_decision",
+        "recommended_ground_action",
+        "model_variant",
+        "policy"
+      ],
+      "title": "SpaceToGroundHandoffRecord",
+      "type": "object"
+    }
+  },
+  "description": "Batch container of Space-to-Ground handoff records for a simulation window.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "mission_id": {
+      "title": "Mission Id",
+      "type": "string"
+    },
+    "generated_at_utc": {
+      "format": "date-time",
+      "title": "Generated At Utc",
+      "type": "string"
+    },
+    "ground_station": {
+      "title": "Ground Station",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/SpaceToGroundHandoffRecord"
+      },
+      "title": "Records",
+      "type": "array"
+    }
+  },
+  "required": [
+    "mission_id",
+    "generated_at_utc",
+    "ground_station",
+    "records"
+  ],
+  "title": "SpaceToGroundHandoffBatch",
+  "type": "object"
+}
