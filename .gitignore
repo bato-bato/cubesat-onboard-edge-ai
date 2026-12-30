@@ -1,0 +1,47 @@
+# Python & Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Large data, rasters, and model weights (keep repo lightweight)
+data/
+checkpoints/
+artifacts/
+*.tif
+*.tiff
+*.jp2
+*.nc
+*.hdf
+*.h5
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.bin
+*.npz
+*.npy
+*.parquet
+*.zip
+*.tar.gz
+
+# Ephemeris & skyfield cache
+*.bsp
+*.tle
+de421.bsp
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
