@@ -1,0 +1,29 @@
+{
+  "satellite_name": "VIN-CUBESAT-3U-SIM",
+  "ground_station": "Hanoi-GS",
+  "window_start_utc": "2026-07-01T00:00:00+00:00",
+  "window_end_utc": "2026-07-15T00:00:00+00:00",
+  "duration_days": 14,
+  "min_elevation_deg": 10.0,
+  "mean_altitude_km": 561.97,
+  "sunlit_fraction": 0.6402,
+  "total_hanoi_passes": 37,
+  "passes_per_day": 2.64,
+  "total_contact_minutes": 233.02,
+  "mean_pass_duration_sec": 377.9,
+  "max_pass_duration_sec": 473.5,
+  "mean_max_elevation_deg": 35.67,
+  "vietnam_daytime_imaging_opportunities": 6,
+  "configured_downlink_rate_mbps": 10.0,
+  "protocol_overhead": 0.15,
+  "total_downlink_capacity_mb": 14855.33,
+  "daily_avg_downlink_capacity_mb": 1061.1,
+  "capacity_sensitivity_by_rate": {
+    "2_mbps_total_mb": 2971.05,
+    "2_mbps_daily_avg_mb": 212.22,
+    "10_mbps_total_mb": 14855.24,
+    "10_mbps_daily_avg_mb": 1061.09,
+    "50_mbps_total_mb": 74276.19,
+    "50_mbps_daily_avg_mb": 5305.44
+  }
+}
