@@ -1,0 +1,20 @@
+experiment_name: "mobilenetv2_lite_unet_l1c_4band"
+arch: "mobilenetv2_lite_unet"
+pretrained: true
+in_channels: 4
+num_classes: 4
+data_dir: "data/cloudsen12_l1c_4band"
+checkpoint_path: "checkpoints/mobilenetv2_lite_unet_best.pt"
+eval_report_path: "reports/model_eval.json"
+figure_path: "reports/figures/model_vs_heuristic_hardcases.png"
+
+training:
+  seed: 42
+  epochs: 30
+  batch_size: 16
+  lr: 0.001
+  weight_decay: 0.0001
+  dice_weight: 0.5
+  class_weights: [1.0, 1.2, 1.5, 1.1]
+  degradation_aug_prob: 0.35
+  use_amp: false
