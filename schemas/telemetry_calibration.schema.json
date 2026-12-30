@@ -1,0 +1,221 @@
+{
+  "$defs": {
+    "OBCEPSHealthTelemetry": {
+      "description": "Onboard Computer (OBC) & Electrical Power System (EPS) health telemetry.",
+      "properties": {
+        "obc_cpu_load_pct": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Obc Cpu Load Pct",
+          "type": "number"
+        },
+        "obc_temp_c": {
+          "maximum": 105.0,
+          "minimum": -40.0,
+          "title": "Obc Temp C",
+          "type": "number"
+        },
+        "buffer_used_mb": {
+          "minimum": 0.0,
+          "title": "Buffer Used Mb",
+          "type": "number"
+        },
+        "buffer_capacity_mb": {
+          "exclusiveMinimum": 0.0,
+          "title": "Buffer Capacity Mb",
+          "type": "number"
+        },
+        "battery_soc_pct": {
+          "maximum": 100.0,
+          "minimum": 0.0,
+          "title": "Battery Soc Pct",
+          "type": "number"
+        },
+        "battery_voltage_v": {
+          "maximum": 32.0,
+          "minimum": 5.0,
+          "title": "Battery Voltage V",
+          "type": "number"
+        },
+        "safe_mode_active": {
+          "default": false,
+          "title": "Safe Mode Active",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "obc_cpu_load_pct",
+        "obc_temp_c",
+        "buffer_used_mb",
+        "buffer_capacity_mb",
+        "battery_soc_pct",
+        "battery_voltage_v"
+      ],
+      "title": "OBCEPSHealthTelemetry",
+      "type": "object"
+    },
+    "OrbitalTelemetry": {
+      "description": "Live orbital state telemetry needed to synchronize ground-pass windows.",
+      "properties": {
+        "timestamp_utc": {
+          "format": "date-time",
+          "title": "Timestamp Utc",
+          "type": "string"
+        },
+        "tle_line1": {
+          "description": "NORAD TLE line 1",
+          "maxLength": 72,
+          "minLength": 60,
+          "title": "Tle Line1",
+          "type": "string"
+        },
+        "tle_line2": {
+          "description": "NORAD TLE line 2",
+          "maxLength": 72,
+          "minLength": 60,
+          "title": "Tle Line2",
+          "type": "string"
+        },
+        "altitude_km": {
+          "maximum": 2000.0,
+          "minimum": 200.0,
+          "title": "Altitude Km",
+          "type": "number"
+        },
+        "in_sunlight": {
+          "description": "True when illuminated; False during eclipse.",
+          "title": "In Sunlight",
+          "type": "boolean"
+        },
+        "nadir_off_pointing_deg": {
+          "default": 0.0,
+          "maximum": 60.0,
+          "minimum": 0.0,
+          "title": "Nadir Off Pointing Deg",
+          "type": "number"
+        }
+      },
+      "required": [
+        "timestamp_utc",
+        "tle_line1",
+        "tle_line2",
+        "altitude_km",
+        "in_sunlight"
+      ],
+      "title": "OrbitalTelemetry",
+      "type": "object"
+    },
+    "RFLinkTelemetry": {
+      "description": "Measured ground-station RF link telemetry used to calibrate downlink throughput.",
+      "properties": {
+        "ground_station_id": {
+          "minLength": 2,
+          "title": "Ground Station Id",
+          "type": "string"
+        },
+        "pass_id": {
+          "minLength": 2,
+          "title": "Pass Id",
+          "type": "string"
+        },
+        "band": {
+          "default": "X-band",
+          "enum": [
+            "UHF",
+            "S-band",
+            "X-band"
+          ],
+          "title": "Band",
+          "type": "string"
+        },
+        "elevation_deg": {
+          "maximum": 90.0,
+          "minimum": 0.0,
+          "title": "Elevation Deg",
+          "type": "number"
+        },
+        "snr_db": {
+          "description": "Measured signal-to-noise ratio (dB)",
+          "maximum": 50.0,
+          "minimum": -20.0,
+          "title": "Snr Db",
+          "type": "number"
+        },
+        "rssi_dbm": {
+          "description": "Received signal strength (dBm)",
+          "maximum": -20.0,
+          "minimum": -150.0,
+          "title": "Rssi Dbm",
+          "type": "number"
+        },
+        "packet_loss_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Packet Loss Rate",
+          "type": "number"
+        },
+        "measured_goodput_mbps": {
+          "maximum": 500.0,
+          "minimum": 0.0,
+          "title": "Measured Goodput Mbps",
+          "type": "number"
+        }
+      },
+      "required": [
+        "ground_station_id",
+        "pass_id",
+        "elevation_deg",
+        "snr_db",
+        "rssi_dbm",
+        "packet_loss_rate",
+        "measured_goodput_mbps"
+      ],
+      "title": "RFLinkTelemetry",
+      "type": "object"
+    }
+  },
+  "description": "Unified telemetry packet bridging pre-flight simulation to an Operational Digital Twin.",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "satellite_id": {
+      "minLength": 2,
+      "title": "Satellite Id",
+      "type": "string"
+    },
+    "received_at_utc": {
+      "format": "date-time",
+      "title": "Received At Utc",
+      "type": "string"
+    },
+    "orbital": {
+      "$ref": "#/$defs/OrbitalTelemetry"
+    },
+    "rf_link": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/RFLinkTelemetry"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Present during active ground-station contact passes."
+    },
+    "obc_eps": {
+      "$ref": "#/$defs/OBCEPSHealthTelemetry"
+    }
+  },
+  "required": [
+    "satellite_id",
+    "received_at_utc",
+    "orbital",
+    "obc_eps"
+  ],
+  "title": "TelemetryCalibrationPacket",
+  "type": "object"
+}

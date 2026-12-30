@@ -1,0 +1,40 @@
+data:
+  dataset_id: "tacofoundation:cloudsen12-l1c"
+  bands: ["B02", "B03", "B04", "B08"]
+  patch_size: 256
+  max_samples: 480
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  seed: 42
+  reflectance_scale: 10000.0
+  clip_max: 1.5
+
+degradation:
+  psf_sigma_px: 1.2
+  gsd_downsample_factor: 2.0
+  shot_noise_scale: 0.015
+  readout_noise_std: 0.008
+  gain_drift: 0.05
+  seed: 42
+
+orbit:
+  satellite_name: "VIN-CUBESAT-3U-SIM"
+  altitude_km: 550.0
+  inclination_deg: 97.6
+  duration_days: 14
+  step_seconds: 30
+  ground_station_name: "Hanoi-GS"
+  ground_station_lat: 21.0285
+  ground_station_lon: 105.8542
+  ground_station_elev_m: 15.0
+  min_elevation_deg: 10.0
+
+downlink:
+  downlink_rate_mbps: 10.0
+  protocol_overhead: 0.15
+  onboard_buffer_mb: 256.0
+  scene_size_mb: 12.0
+  cloud_discard_threshold: 0.60
+  usable_ground_truth_threshold: 0.35
+  policy: "edge_ai_priority"
