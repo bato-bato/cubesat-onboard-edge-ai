@@ -1,0 +1,76 @@
+{
+  "dataset_id": "tacofoundation:cloudsen12-l1c",
+  "level": "Level-1C (Top-of-Atmosphere)",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08"
+  ],
+  "swir_cirrus_excluded": true,
+  "patch_size": 256,
+  "vietnam_excluded_from_train_val_test": true,
+  "total_samples": 404,
+  "split_counts": {
+    "train": 240,
+    "test": 80,
+    "val": 60,
+    "vietnam_replay": 24
+  },
+  "per_split_class_ratios": {
+    "test": {
+      "count": 80,
+      "clear_mean": 0.4571,
+      "thick_cloud_mean": 0.3271,
+      "thin_cloud_mean": 0.1096,
+      "cloud_shadow_mean": 0.1062,
+      "total_cloud_mean": 0.4367
+    },
+    "train": {
+      "count": 240,
+      "clear_mean": 0.4483,
+      "thick_cloud_mean": 0.3463,
+      "thin_cloud_mean": 0.1023,
+      "cloud_shadow_mean": 0.1031,
+      "total_cloud_mean": 0.4487
+    },
+    "val": {
+      "count": 60,
+      "clear_mean": 0.4913,
+      "thick_cloud_mean": 0.2774,
+      "thin_cloud_mean": 0.1494,
+      "cloud_shadow_mean": 0.0819,
+      "total_cloud_mean": 0.4268
+    },
+    "vietnam_replay": {
+      "count": 24,
+      "clear_mean": 0.4812,
+      "thick_cloud_mean": 0.2952,
+      "thin_cloud_mean": 0.1452,
+      "cloud_shadow_mean": 0.0784,
+      "total_cloud_mean": 0.4404
+    }
+  },
+  "reflectance_summary_50_sample_audit": {
+    "B02": {
+      "p05": 0.0824,
+      "median": 0.181,
+      "p95": 0.8699
+    },
+    "B03": {
+      "p05": 0.0691,
+      "median": 0.1726,
+      "p95": 0.8306
+    },
+    "B04": {
+      "p05": 0.0454,
+      "median": 0.189,
+      "p95": 0.87
+    },
+    "B08": {
+      "p05": 0.0538,
+      "median": 0.293,
+      "p95": 0.8412
+    }
+  }
+}
