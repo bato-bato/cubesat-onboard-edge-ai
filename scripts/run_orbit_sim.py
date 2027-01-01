@@ -17,7 +17,12 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 
-def plot_hanoi_passes(df: pd.DataFrame, out_path: Path) -> None:
+def plot_hanoi_passes(
+    df: pd.DataFrame,
+    out_path: Path,
+    downlink_rate_mbps: float = 2.0,
+    protocol_overhead: float = 0.15,
+) -> None:
     if df.empty:
         return
     work = df.copy()
@@ -32,7 +37,11 @@ def plot_hanoi_passes(df: pd.DataFrame, out_path: Path) -> None:
         passes=("pass_id", "count"),
     )
     ax1.bar(daily.index, daily["capacity_mb"], color="#1f77b4", alpha=0.85)
-    ax1.set_title("Daily Downlink Budget over Hanoi-GS (10 Mbps, 15% overhead)", fontsize=10)
+    ax1.set_title(
+        f"Daily Downlink Budget over Hanoi-GS "
+        f"({downlink_rate_mbps:g} Mbps, {protocol_overhead * 100:.0f}% overhead)",
+        fontsize=10,
+    )
     ax1.set_ylabel("Usable Downlink Capacity (MB / day)")
     ax1.set_xlabel("UTC Date")
     ax1.tick_params(axis="x", rotation=45)
@@ -78,7 +87,12 @@ def main() -> None:
     sum_path.parent.mkdir(parents=True, exist_ok=True)
     sum_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
-    plot_hanoi_passes(df, Path(args.fig_out))
+    plot_hanoi_passes(
+        df,
+        Path(args.fig_out),
+        downlink_rate_mbps=cfg.downlink.downlink_rate_mbps,
+        protocol_overhead=cfg.downlink.protocol_overhead,
+    )
     print(json.dumps(summary, indent=2))
 
 

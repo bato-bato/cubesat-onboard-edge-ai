@@ -31,10 +31,10 @@ orbit:
   min_elevation_deg: 10.0
 
 downlink:
-  downlink_rate_mbps: 10.0
+  downlink_rate_mbps: 2.0
   protocol_overhead: 0.15
   onboard_buffer_mb: 256.0
-  scene_size_mb: 12.0
+  scene_size_mb: 48.0
   cloud_discard_threshold: 0.60
   usable_ground_truth_threshold: 0.35
   policy: "edge_ai_priority"
