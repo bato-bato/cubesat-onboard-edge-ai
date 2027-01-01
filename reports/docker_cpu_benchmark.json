@@ -1,57 +1,58 @@
 {
   "environment": {
     "label": "docker_1cpu_512mb_x86_64",
-    "platform": "Linux-6.18.33.1-microsoft-standard-WSL2-x86_64-with-glibc2.41",
+    "platform": "Linux-6.18.65-x86_64-with-glibc2.41",
     "machine": "x86_64",
     "python": "3.12.16",
     "onnxruntime": "1.32.0",
     "intra_op_threads": 1,
-    "caveat": "Resource-capped CPU-only host benchmark measuring relative ONNX/INT8 speedup and peak RSS memory footprint. Not hardware-equivalent to flight CubeSat OBC; spacecraft mWh energy is intentionally not fabricated from x86 CPU measurements."
+    "process_isolation": "fresh_subprocess_per_variant",
+    "caveat": "Resource-capped CPU-only host benchmark measuring relative ONNX/INT8 speedup and isolated per-process peak RSS memory footprint. Not hardware-equivalent to flight CubeSat OBC; spacecraft mWh energy is intentionally not fabricated from x86 CPU measurements."
   },
   "benchmarks": {
     "fp32": {
       "file": "mobilenetv2_lite_unet_fp32.onnx",
-      "size_mb": 2.151,
-      "p50_ms": 47.34,
-      "p95_ms": 66.62,
-      "mean_ms": 48.27,
-      "throughput_tiles_per_sec": 20.72,
-      "rss_before_mb": 52.54,
-      "peak_rss_mb": 134.62,
+      "size_mb": 2.126,
+      "p50_ms": 19.06,
+      "p95_ms": 21.33,
+      "mean_ms": 18.72,
+      "throughput_tiles_per_sec": 53.43,
+      "rss_before_mb": 52.75,
+      "peak_rss_mb": 163.21,
       "speedup_vs_fp32": 1.0
     },
     "fp16": {
       "file": "mobilenetv2_lite_unet_fp16.onnx",
-      "size_mb": 1.106,
-      "p50_ms": 44.01,
-      "p95_ms": 67.77,
-      "mean_ms": 48.35,
-      "throughput_tiles_per_sec": 20.68,
-      "rss_before_mb": 80.75,
-      "peak_rss_mb": 134.45,
-      "speedup_vs_fp32": 1.08
+      "size_mb": 1.096,
+      "p50_ms": 39.36,
+      "p95_ms": 40.58,
+      "mean_ms": 38.75,
+      "throughput_tiles_per_sec": 25.81,
+      "rss_before_mb": 52.88,
+      "peak_rss_mb": 177.72,
+      "speedup_vs_fp32": 0.48
     },
     "dynamic_int8": {
       "file": "mobilenetv2_lite_unet_dynamic_int8.onnx",
-      "size_mb": 0.683,
-      "p50_ms": 106.69,
-      "p95_ms": 198.57,
-      "mean_ms": 118.76,
-      "throughput_tiles_per_sec": 8.42,
-      "rss_before_mb": 103.95,
-      "peak_rss_mb": 153.85,
-      "speedup_vs_fp32": 0.44
+      "size_mb": 0.657,
+      "p50_ms": 59.11,
+      "p95_ms": 61.52,
+      "mean_ms": 59.14,
+      "throughput_tiles_per_sec": 16.91,
+      "rss_before_mb": 52.52,
+      "peak_rss_mb": 150.4,
+      "speedup_vs_fp32": 0.32
     },
     "static_int8": {
       "file": "mobilenetv2_lite_unet_static_int8.onnx",
-      "size_mb": 0.776,
-      "p50_ms": 36.72,
-      "p95_ms": 60.21,
-      "mean_ms": 38.65,
-      "throughput_tiles_per_sec": 25.88,
-      "rss_before_mb": 75.46,
-      "peak_rss_mb": 113.6,
-      "speedup_vs_fp32": 1.29
+      "size_mb": 0.778,
+      "p50_ms": 17.08,
+      "p95_ms": 17.35,
+      "mean_ms": 16.88,
+      "throughput_tiles_per_sec": 59.23,
+      "rss_before_mb": 52.86,
+      "peak_rss_mb": 109.8,
+      "speedup_vs_fp32": 1.12
     }
   }
 }

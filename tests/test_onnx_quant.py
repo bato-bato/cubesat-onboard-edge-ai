@@ -37,3 +37,38 @@ def test_onnx_export_parity_and_int8_quantization(tmp_path: Path) -> None:
     assert set(np.unique(mask).tolist()).issubset({0, 1})
     cf = pred.predict_cloud_fraction(calib[0])
     assert 0.0 <= cf <= 1.0
+
+
+def test_benchmark_onnx_cpu_isolated_subprocess_runner(tmp_path: Path) -> None:
+    import json
+    import subprocess
+    import sys
+
+    repo_root = Path(__file__).resolve().parents[1]
+    model = build_model("tiny_depthwise_unet", in_channels=4, num_classes=4, pretrained=False)
+    fp32_path = tmp_path / "mobilenetv2_lite_unet_fp32.onnx"
+    export_pytorch_to_onnx(model, fp32_path, input_shape=(1, 4, 256, 256))
+
+    out_json = tmp_path / "bench.json"
+    subprocess.run(
+        [
+            sys.executable,
+            str(repo_root / "scripts" / "benchmark_onnx_cpu.py"),
+            "--onnx-dir",
+            str(tmp_path),
+            "--out-json",
+            str(out_json),
+            "--warmup",
+            "1",
+            "--runs",
+            "2",
+            "--threads",
+            "1",
+        ],
+        check=True,
+    )
+    report = json.loads(out_json.read_text(encoding="utf-8"))
+    assert report["environment"]["process_isolation"] == "fresh_subprocess_per_variant"
+    fp32_bench = report["benchmarks"]["fp32"]
+    assert fp32_bench["p50_ms"] > 0.0
+    assert fp32_bench["peak_rss_mb"] >= fp32_bench["rss_before_mb"] > 0.0
