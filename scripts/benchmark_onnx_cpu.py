@@ -13,6 +13,8 @@ import argparse
 import json
 import os
 import platform
+import subprocess
+import sys
 import time
 from pathlib import Path
 from typing import Any
@@ -74,6 +76,31 @@ def benchmark_model(
     }
 
 
+def _benchmark_in_isolated_subprocess(
+    onnx_path: Path,
+    warmup: int,
+    runs: int,
+    threads: int,
+) -> dict[str, Any]:
+    """Run `benchmark_model` inside a fresh Python process to avoid allocator RSS bleed."""
+    cmd = [
+        sys.executable,
+        str(Path(__file__).resolve()),
+        "--single-model",
+        str(onnx_path),
+        "--warmup",
+        str(warmup),
+        "--runs",
+        str(runs),
+        "--threads",
+        str(threads),
+    ]
+    proc = subprocess.run(cmd, check=True, capture_output=True, text=True)
+    # Parse the last non-empty JSON line emitted by the worker subprocess
+    lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+    return dict(json.loads(lines[-1]))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="CPU-only resource-capped ONNX benchmark.")
     parser.add_argument("--onnx-dir", type=str, default="/models")
@@ -82,7 +109,23 @@ def main() -> None:
     parser.add_argument("--runs", type=int, default=50)
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--env-label", type=str, default="docker_1cpu_512mb_x86_64")
+    parser.add_argument(
+        "--single-model",
+        type=str,
+        default=None,
+        help="Internal worker mode: benchmark a single ONNX file in this process and emit JSON.",
+    )
     args = parser.parse_args()
+
+    if args.single_model is not None:
+        res = benchmark_model(
+            Path(args.single_model),
+            warmup=args.warmup,
+            runs=args.runs,
+            num_threads=args.threads,
+        )
+        print(json.dumps(res))
+        return
 
     onnx_dir = Path(args.onnx_dir)
     variant_order = [
@@ -100,10 +143,12 @@ def main() -> None:
             "python": platform.python_version(),
             "onnxruntime": ort.__version__,
             "intra_op_threads": args.threads,
+            "process_isolation": "fresh_subprocess_per_variant",
             "caveat": (
                 "Resource-capped CPU-only host benchmark measuring relative ONNX/INT8 speedup "
-                "and peak RSS memory footprint. Not hardware-equivalent to flight CubeSat OBC; "
-                "spacecraft mWh energy is intentionally not fabricated from x86 CPU measurements."
+                "and isolated per-process peak RSS memory footprint. Not hardware-equivalent to "
+                "flight CubeSat OBC; spacecraft mWh energy is intentionally not fabricated from "
+                "x86 CPU measurements."
             ),
         },
         "benchmarks": {},
@@ -114,7 +159,9 @@ def main() -> None:
         p = onnx_dir / fname
         if not p.exists():
             continue
-        res = benchmark_model(p, warmup=args.warmup, runs=args.runs, num_threads=args.threads)
+        res = _benchmark_in_isolated_subprocess(
+            p, warmup=args.warmup, runs=args.runs, threads=args.threads
+        )
         if name == "fp32":
             fp32_p50 = float(res["p50_ms"])
         res["speedup_vs_fp32"] = round((fp32_p50 / float(res["p50_ms"])) if fp32_p50 else 1.0, 2)
@@ -122,7 +169,7 @@ def main() -> None:
         print(
             f"[{name:12s}] size={res['size_mb']:.3f} MB | p50={res['p50_ms']:.2f} ms | "
             f"p95={res['p95_ms']:.2f} ms | speedup={res['speedup_vs_fp32']:.2f}x | "
-            f"peak_rss={res['peak_rss_mb']:.1f} MB"
+            f"rss_before={res['rss_before_mb']:.1f} MB | peak_rss={res['peak_rss_mb']:.1f} MB"
         )
 
     out_p = Path(args.out_json)
