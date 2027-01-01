@@ -107,7 +107,10 @@ def main() -> None:
     st.sidebar.header("What-If Mission Controls")
     model_choice = st.sidebar.selectbox(
         "Edge AI ONNX Variant",
-        options=["FP16 ONNX (1.11 MB, lossless)", "Static INT8 QDQ ONNX (0.78 MB, 1.29x faster)"],
+        options=[
+            "FP16 ONNX (1.11 MB, lossless)",
+            "Static INT8 QDQ ONNX (0.78 MB, 1.12x faster, 110 MB RSS)",
+        ],
         index=0,
     )
     edge_col = "pred_edge_fp16" if "FP16" in model_choice else "pred_edge_static_int8"
@@ -126,7 +129,7 @@ def main() -> None:
         "Twin. See Tab 4 for the Telemetry Calibration Schema required for live spacecraft sync."
     )
 
-    # Live re-simulation across all 3 policies
+    # Live re-simulation across full 2x2 detector x scheduling ablation
     res_nf = simulate_downlink_mission(
         build_captures(scenes_df, "pred_no_filter", float(scene_size_mb)),
         passes,
@@ -141,6 +144,24 @@ def main() -> None:
         passes,
         policy="heuristic",
         model_variant="rgb_nir_heuristic",
+        downlink_rate_mbps=downlink_mbps,
+        onboard_buffer_mb=float(buffer_mb),
+        cloud_discard_threshold=cloud_thresh,
+    )
+    res_heur_pq = simulate_downlink_mission(
+        build_captures(scenes_df, "pred_heuristic", float(scene_size_mb)),
+        passes,
+        policy="heuristic_priority",
+        model_variant="rgb_nir_heuristic",
+        downlink_rate_mbps=downlink_mbps,
+        onboard_buffer_mb=float(buffer_mb),
+        cloud_discard_threshold=cloud_thresh,
+    )
+    res_ai_fifo = simulate_downlink_mission(
+        build_captures(scenes_df, edge_col, float(scene_size_mb)),
+        passes,
+        policy="edge_ai_fifo",
+        model_variant=edge_variant_id,
         downlink_rate_mbps=downlink_mbps,
         onboard_buffer_mb=float(buffer_mb),
         cloud_discard_threshold=cloud_thresh,
@@ -167,27 +188,27 @@ def main() -> None:
     # --- TAB 1 ---
     with tab1:
         st.subheader(
-            f"14-Day Vietnam Mission Replay ({len(scenes_df)} Held-Out L1C Scenes | "
+            f"14-Day Vietnam Mission Replay — 2x2 Ablation ({len(scenes_df)} Held-Out L1C Scenes | "
             f"{downlink_mbps:.1f} Mbps | {buffer_mb} MB Buffer | Threshold {cloud_thresh:.2f})"
         )
         c1, c2, c3, c4, c5 = st.columns(5)
         yield_ai = res_ai.summary["end_to_end_usable_yield"] * 100.0
-        yield_nf = res_nf.summary["end_to_end_usable_yield"] * 100.0
+        yield_heur_pq = res_heur_pq.summary["end_to_end_usable_yield"] * 100.0
         c1.metric(
-            "Usable Yield (Edge AI)",
+            "Usable Yield (Edge AI + PQ)",
             f"{yield_ai:.1f}%",
-            f"{yield_ai - yield_nf:+.1f} pp vs No Filter",
+            f"{yield_ai - yield_heur_pq:+.1f} pp vs Heuristic + PQ",
         )
         c2.metric(
             "Filter False Discard Rate",
             f"{res_ai.summary['filter_false_discard_rate'] * 100.0:.1f}%",
-            f"{(res_ai.summary['filter_false_discard_rate'] - res_heur.summary['filter_false_discard_rate']) * 100.0:+.1f} pp vs Heuristic",
+            f"{(res_ai.summary['filter_false_discard_rate'] - res_heur_pq.summary['filter_false_discard_rate']) * 100.0:+.1f} pp vs Heuristic + PQ",
             delta_color="inverse",
         )
         c3.metric(
             "Buffer Overflow Drops",
             f"{res_ai.summary['buffer_overflow_rate_pct']:.1f}%",
-            f"{res_ai.summary['buffer_overflow_rate_pct'] - res_nf.summary['buffer_overflow_rate_pct']:+.1f} pp vs No Filter",
+            f"{res_ai.summary['buffer_overflow_rate_pct'] - res_heur_pq.summary['buffer_overflow_rate_pct']:+.1f} pp vs Heuristic + PQ",
             delta_color="inverse",
         )
         c4.metric(
@@ -201,11 +222,14 @@ def main() -> None:
             "Handoff to vietflood-sar-optical",
         )
 
+        edge_short = model_choice.split(" ")[0]
         comp_df = pd.DataFrame(
             [
                 {"Policy": "No Filter (FIFO)", **res_nf.summary},
                 {"Policy": "RGB-NIR Heuristic (FIFO)", **res_heur.summary},
-                {"Policy": f"Edge AI ({model_choice.split(' ')[0]}) + Priority Queue", **res_ai.summary},
+                {"Policy": "RGB-NIR Heuristic + Priority Queue", **res_heur_pq.summary},
+                {"Policy": f"Edge AI ({edge_short}) + FIFO", **res_ai_fifo.summary},
+                {"Policy": f"Edge AI ({edge_short}) + Priority Queue", **res_ai.summary},
             ]
         )[
             [
@@ -215,6 +239,7 @@ def main() -> None:
                 "end_to_end_usable_yield",
                 "filter_false_discard_rate",
                 "buffer_overflow_rate_pct",
+                "n_remaining_in_buffer",
                 "useful_goodput_per_100mb",
                 "sar_fallback_triggers",
             ]
@@ -223,12 +248,28 @@ def main() -> None:
 
         col_left, col_right = st.columns(2)
         with col_left:
-            # Dynamic Pareto Curve
+            # Dynamic Pareto Curve (2x2 Ablation)
             p_heur = sweep_mission_pareto(
                 build_captures(scenes_df, "pred_heuristic", float(scene_size_mb)),
                 passes,
                 policy="heuristic",
                 model_variant="rgb_nir_heuristic",
+                downlink_rate_mbps=downlink_mbps,
+                onboard_buffer_mb=float(buffer_mb),
+            )
+            p_heur_pq = sweep_mission_pareto(
+                build_captures(scenes_df, "pred_heuristic", float(scene_size_mb)),
+                passes,
+                policy="heuristic_priority",
+                model_variant="rgb_nir_heuristic",
+                downlink_rate_mbps=downlink_mbps,
+                onboard_buffer_mb=float(buffer_mb),
+            )
+            p_ai_fifo = sweep_mission_pareto(
+                build_captures(scenes_df, edge_col, float(scene_size_mb)),
+                passes,
+                policy="edge_ai_fifo",
+                model_variant=edge_variant_id,
                 downlink_rate_mbps=downlink_mbps,
                 onboard_buffer_mb=float(buffer_mb),
             )
@@ -241,31 +282,29 @@ def main() -> None:
                 onboard_buffer_mb=float(buffer_mb),
             )
             fig_pareto = go.Figure()
-            fig_pareto.add_trace(
-                go.Scatter(
-                    x=[p["filter_false_discard_rate"] * 100.0 for p in p_heur],
-                    y=[p["useful_goodput_per_100mb"] for p in p_heur],
-                    mode="lines+markers",
-                    name="RGB-NIR Heuristic",
-                    text=[f"t={p['cloud_discard_threshold']}" for p in p_heur],
+            for name, pts, dash in [
+                ("RGB-NIR Heuristic (FIFO)", p_heur, "dash"),
+                ("RGB-NIR Heuristic + PQ", p_heur_pq, "solid"),
+                (f"Edge AI ({edge_short}) FIFO", p_ai_fifo, "dash"),
+                (f"Edge AI ({edge_short}) + PQ", p_ai, "solid"),
+            ]:
+                fig_pareto.add_trace(
+                    go.Scatter(
+                        x=[p["filter_false_discard_rate"] * 100.0 for p in pts],
+                        y=[p["useful_goodput_per_100mb"] for p in pts],
+                        mode="lines+markers",
+                        line={"dash": dash},
+                        name=name,
+                        text=[f"t={p['cloud_discard_threshold']}" for p in pts],
+                    )
                 )
-            )
-            fig_pareto.add_trace(
-                go.Scatter(
-                    x=[p["filter_false_discard_rate"] * 100.0 for p in p_ai],
-                    y=[p["useful_goodput_per_100mb"] for p in p_ai],
-                    mode="lines+markers",
-                    name="Edge AI + Priority Queue",
-                    text=[f"t={p['cloud_discard_threshold']}" for p in p_ai],
-                )
-            )
             fig_pareto.add_hline(
                 y=res_nf.summary["useful_goodput_per_100mb"],
-                line_dash="dash",
+                line_dash="dot",
                 annotation_text="No Filter Baseline",
             )
             fig_pareto.update_layout(
-                title="Live Pareto Trade-off: Filter FDR (%) vs Useful Goodput",
+                title="Live 2x2 Ablation Pareto: Filter FDR (%) vs Useful Goodput",
                 xaxis_title="Filter False Discard Rate (%) [Lower is Safer]",
                 yaxis_title="Useful Goodput (Usable Scenes / 100 MB) [Higher is Better]",
                 height=380,
@@ -276,7 +315,7 @@ def main() -> None:
             fig_buf = go.Figure()
             for name, res_obj in [
                 ("No Filter (FIFO)", res_nf),
-                ("RGB-NIR Heuristic", res_heur),
+                ("RGB-NIR Heuristic + PQ", res_heur_pq),
                 ("Edge AI + Priority Queue", res_ai),
             ]:
                 tl = pd.DataFrame(res_obj.buffer_timeline)
@@ -296,7 +335,7 @@ def main() -> None:
                 annotation_text=f"Buffer Cap ({buffer_mb} MB)",
             )
             fig_buf.update_layout(
-                title="Onboard Flash Buffer Occupancy over 14 Days",
+                title="Onboard Flash Buffer Occupancy over 14 Days (Daytime Strip Bursts)",
                 xaxis_title="UTC Timestamp",
                 yaxis_title="Buffer Used (MB)",
                 height=380,
@@ -378,6 +417,9 @@ def main() -> None:
         st.subheader("ONNX Quantization & Resource-Capped Docker Benchmark (`--cpus=1.0 --memory=512m`)")
         st.warning(docker_bench["environment"]["caveat"])
 
+        vn_pix_n = quant_eval["variants_vietnam_holdout"].get("fp32", {}).get("n_scenes", 24)
+        vn_iou_col = f"VN Pixel Subset IoU (n={vn_pix_n})"
+
         rows = []
         for variant, bench in docker_bench["benchmarks"].items():
             q_test = quant_eval["variants_test_clean"].get(variant, {})
@@ -385,24 +427,31 @@ def main() -> None:
             rows.append(
                 {
                     "Variant": variant,
-                    "Size (MB)": bench["size_mb"],
-                    "Test Cloud IoU": q_test.get("cloud_iou"),
+                    "Size (MB)": q_test.get("model_size_mb", bench["size_mb"]),
+                    "Test Cloud IoU (n=80)": q_test.get("cloud_iou"),
                     "IoU Delta vs FP32": q_test.get("cloud_iou_delta_vs_fp32"),
-                    "VN Holdout IoU": q_vn.get("cloud_iou"),
+                    vn_iou_col: q_vn.get("cloud_iou"),
                     "Docker p50 (ms)": bench["p50_ms"],
                     "Docker p95 (ms)": bench["p95_ms"],
                     "Speedup vs FP32": f"{bench['speedup_vs_fp32']:.2f}x",
+                    "RSS Before (MB)": bench.get("rss_before_mb"),
                     "Peak RSS (MB)": bench["peak_rss_mb"],
                 }
             )
         st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+        st.caption(
+            f"Note: Each ONNX variant is benchmarked in a fresh isolated subprocess "
+            f"(baseline RSS ~52.8 MB) to eliminate allocator carryover. Pixel-level VN IoU above "
+            f"reflects the n={vn_pix_n} pixel-audited subset in `quantization_eval.json`; "
+            f"Tab 1 replays all n={len(scenes_df)} held-out Vietnam L1C scenes."
+        )
 
         fig_q = go.Figure()
         for r in rows:
             fig_q.add_trace(
                 go.Scatter(
                     x=[r["Docker p50 (ms)"]],
-                    y=[r["Test Cloud IoU"]],
+                    y=[r["Test Cloud IoU (n=80)"]],
                     mode="markers+text",
                     text=[f"{r['Variant']} ({r['Size (MB)']} MB)"],
                     textposition="top center",

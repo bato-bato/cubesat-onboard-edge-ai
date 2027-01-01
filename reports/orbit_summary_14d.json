@@ -14,10 +14,10 @@
   "max_pass_duration_sec": 473.5,
   "mean_max_elevation_deg": 35.67,
   "vietnam_daytime_imaging_opportunities": 6,
-  "configured_downlink_rate_mbps": 10.0,
+  "configured_downlink_rate_mbps": 2.0,
   "protocol_overhead": 0.15,
-  "total_downlink_capacity_mb": 14855.33,
-  "daily_avg_downlink_capacity_mb": 1061.1,
+  "total_downlink_capacity_mb": 2971.07,
+  "daily_avg_downlink_capacity_mb": 212.22,
   "capacity_sensitivity_by_rate": {
     "2_mbps_total_mb": 2971.05,
     "2_mbps_daily_avg_mb": 212.22,
