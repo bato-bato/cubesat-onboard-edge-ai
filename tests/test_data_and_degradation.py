@@ -107,3 +107,20 @@ def test_dataset_lazy_loading_and_degradation_transform(tmp_path: Path) -> None:
     assert y.shape == (32, 32)
     assert float(x.min()) >= 0.0
     assert set(y.unique().tolist()) == {0, 1}
+
+    ds_aug = CloudSEN12L1CDataset(tmp_path, split="train", augment=True, seed=123)
+    xa, ya = ds_aug[0]
+    assert xa.shape == (4, 32, 32)
+    assert ya.shape == (32, 32)
+    assert ds_aug._rng is not None
+
+
+def test_degradation_handles_odd_patch_shapes_without_zoom_crash() -> None:
+    rng = np.random.default_rng(7)
+    for h, w in [(63, 65), (51, 49), (37, 41)]:
+        patch = rng.uniform(0.05, 0.85, size=(4, h, w)).astype(np.float32)
+        for preset in ("mild", "moderate", "severe"):
+            out = degrade_l1c_patch(patch, DEGRADATION_PRESETS[preset], sample_seed=99)
+            assert out.shape == (4, h, w)
+            assert out.dtype == np.float32
+            assert np.isfinite(out).all()

@@ -101,6 +101,19 @@ def test_space_to_ground_handoff_valid_and_invalid_bbox() -> None:
     )
     assert len(batch.records) == 1
 
+    pending_rec = SpaceToGroundHandoffRecord(
+        scene_id="S2A_VN_20260714_PENDING",
+        captured_at_utc=datetime(2026, 7, 14, 3, 30, tzinfo=UTC),
+        bbox_wgs84=(105.5, 9.8, 106.0, 10.3),
+        predicted_cloud_fraction=0.18,
+        onboard_decision="buffered_pending",
+        recommended_ground_action="pending_downlink",
+        model_variant="rgb_nir_heuristic",
+        policy="heuristic_priority",
+    )
+    assert pending_rec.onboard_decision == "buffered_pending"
+    assert pending_rec.recommended_ground_action == "pending_downlink"
+
     with pytest.raises(ValidationError, match="Invalid longitude"):
         SpaceToGroundHandoffRecord(
             scene_id="BAD_BBOX",

@@ -62,11 +62,28 @@ class CombinedCEDiceLoss(nn.Module):
         return (1.0 - self.dice_weight) * ce + self.dice_weight * dice_loss
 
 
+def _gaussian_psf_blur_gpu(x: torch.Tensor, sigma: float) -> torch.Tensor:
+    """Separable depthwise Gaussian PSF blur on (N, C, H, W) tensor."""
+    if sigma <= 0.0:
+        return x
+    radius = max(1, int(round(2.5 * sigma)))
+    coords = torch.arange(-radius, radius + 1, device=x.device, dtype=x.dtype)
+    kernel_1d = torch.exp(-0.5 * (coords / sigma) ** 2)
+    kernel_1d = kernel_1d / kernel_1d.sum()
+    c = x.shape[1]
+    k_x = kernel_1d.view(1, 1, 1, -1).expand(c, 1, 1, -1)
+    k_y = kernel_1d.view(1, 1, -1, 1).expand(c, 1, -1, 1)
+    x_pad = F.pad(x, (radius, radius, 0, 0), mode="reflect")
+    x_blur = F.conv2d(x_pad, k_x, groups=c)
+    x_pad = F.pad(x_blur, (0, 0, radius, radius), mode="reflect")
+    return F.conv2d(x_pad, k_y, groups=c)
+
+
 def apply_batch_sensor_aug_gpu(x: torch.Tensor, prob: float) -> torch.Tensor:
     """Fast vectorized GPU approximation of CubeSat sensor perturbations during training.
 
-    Simulates mild GSD downgrade, gain drift, and shot/readout noise without CPU bottlenecks.
-    Evaluation still uses the exact deterministic `CubeSatDegradation` suite.
+    Simulates optical PSF Gaussian blur, GSD downgrade, gain drift, and shot/readout noise
+    without CPU bottlenecks. Evaluation still uses the exact deterministic `CubeSatDegradation`.
     """
     if prob <= 0.0:
         return x
@@ -78,13 +95,19 @@ def apply_batch_sensor_aug_gpu(x: torch.Tensor, prob: float) -> torch.Tensor:
 
     idx = apply_mask.nonzero(as_tuple=False).squeeze(1)
     sub = out[idx]
-    # Mild GSD blur via downsample -> upsample
-    low = F.interpolate(sub, size=(h // 2, w // 2), mode="bilinear", align_corners=False)
+    # 1. Randomized optical PSF blur matching mild-to-severe presets (sigma in [0.6, 1.6])
+    sigma = float(torch.empty(1).uniform_(0.6, 1.6).item())
+    sub = _gaussian_psf_blur_gpu(sub, sigma=sigma)
+    # 2. GSD blur via randomized downsample -> upsample (1.5x to 2.5x)
+    ds_factor = float(torch.empty(1).uniform_(1.5, 2.5).item())
+    low_h = max(8, int(round(h / ds_factor)))
+    low_w = max(8, int(round(w / ds_factor)))
+    low = F.interpolate(sub, size=(low_h, low_w), mode="bilinear", align_corners=False)
     sub = F.interpolate(low, size=(h, w), mode="bilinear", align_corners=False)
-    # Per-channel gain drift (+-5%)
-    gains = 1.0 + (torch.rand(sub.shape[0], c, 1, 1, device=x.device) * 2.0 - 1.0) * 0.05
+    # 3. Per-channel gain drift (+-8%)
+    gains = 1.0 + (torch.rand(sub.shape[0], c, 1, 1, device=x.device) * 2.0 - 1.0) * 0.08
     sub = sub * gains
-    # Photon shot + readout noise
+    # 4. Photon shot + readout noise
     shot_std = 0.015 * torch.sqrt(sub.clamp(min=0.0, max=1.5))
     sub = sub + torch.randn_like(sub) * shot_std + torch.randn_like(sub) * 0.008
     out[idx] = sub.clamp(0.0, 1.5)
@@ -202,7 +225,14 @@ def save_hardcase_figure(
     for row_i, (label, rec) in enumerate(selected):
         img = rec["img"]
         # True-color RGB is [B04, B03, B02] -> indices [2, 1, 0]
-        rgb = np.clip(np.transpose(img[[2, 1, 0]], (1, 2, 0)) * 2.2, 0.0, 1.0)
+        # Per-scene p2-p98 stretch keeps bright clear terrain visible instead of clipping white
+        rgb_raw = np.transpose(img[[2, 1, 0]], (1, 2, 0)).astype(np.float32)
+        lo = float(np.percentile(rgb_raw, 2))
+        hi = float(np.percentile(rgb_raw, 98))
+        if hi - lo > 1e-4:
+            rgb = np.clip((rgb_raw - lo) / (hi - lo), 0.0, 1.0)
+        else:
+            rgb = np.clip(rgb_raw * 2.2, 0.0, 1.0)
         heur_mask = heuristic.predict_mask(img)
         heur_cf = float(heur_mask.mean())
 
