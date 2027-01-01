@@ -37,6 +37,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+train = [
+  "torch>=2.3.0",
+  "torchvision>=0.18.0",
+]
 dev = [
   "pytest>=8.2.0",
   "ruff>=0.6.0",
@@ -52,7 +56,7 @@ addopts = "-v --tb=short"
 [tool.ruff]
 target-version = "py312"
 line-length = 100
-src = ["src", "scripts", "tests"]
+src = ["src", "scripts", "tests", "app"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "B", "UP"]
