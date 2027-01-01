@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -13,7 +14,7 @@ import pandas as pd
 import rasterio
 import torch
 from rasterio.enums import Resampling
-from torch.utils.data import Dataset
+from torch.utils.data import Dataset, get_worker_info
 
 from cubesat_edge.config import ALLOWED_CUBESAT_BANDS, DataConfig
 from cubesat_edge.data.degradation import CubeSatDegradation
@@ -348,7 +349,21 @@ class CloudSEN12L1CDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
         self.clip_max = clip_max
         self.augment = augment
         self.degradation = degradation
-        self.rng = np.random.default_rng(seed)
+        self._seed = seed
+        self._rng: np.random.Generator | None = None
+        self._rng_key: tuple[int, int] | None = None
+
+    def _get_rng(self) -> np.random.Generator:
+        worker = get_worker_info()
+        worker_id = worker.id if worker is not None else -1
+        key = (os.getpid(), worker_id)
+        if self._rng is None or self._rng_key != key:
+            worker_seed = (
+                worker.seed if worker is not None else self._seed
+            )
+            self._rng = np.random.default_rng(worker_seed)
+            self._rng_key = key
+        return self._rng
 
     def __len__(self) -> int:
         return len(self.manifest)
@@ -367,13 +382,14 @@ class CloudSEN12L1CDataset(Dataset[tuple[torch.Tensor, torch.Tensor]]):
             img = self.degradation(img, index=idx)
 
         if self.augment:
-            if self.rng.random() < 0.5:
+            rng = self._get_rng()
+            if rng.random() < 0.5:
                 img = np.flip(img, axis=2).copy()
                 mask = np.flip(mask, axis=1).copy()
-            if self.rng.random() < 0.5:
+            if rng.random() < 0.5:
                 img = np.flip(img, axis=1).copy()
                 mask = np.flip(mask, axis=0).copy()
-            k = int(self.rng.integers(0, 4))
+            k = int(rng.integers(0, 4))
             if k > 0:
                 img = np.rot90(img, k=k, axes=(1, 2)).copy()
                 mask = np.rot90(mask, k=k, axes=(0, 1)).copy()

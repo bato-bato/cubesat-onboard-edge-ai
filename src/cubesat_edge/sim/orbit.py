@@ -328,6 +328,20 @@ def simulate_hanoi_passes(
             )
             in_span = False
 
+    if in_span:
+        mid = (span_start + len(in_vn) - 1) // 2
+        opp_idx += 1
+        dt_mid = start + timedelta(seconds=float(step_offsets[mid]))
+        imaging_opps.append(
+            ImagingOpportunity(
+                opp_id=f"VN-IMG-{opp_idx:03d}",
+                timestamp_utc=dt_mid,
+                subsat_lat=round(float(lats[mid]), 3),
+                subsat_lon=round(float(lons[mid]), 3),
+                altitude_km=round(float(alts[mid]), 2),
+            )
+        )
+
     return OrbitSimulationResult(
         satellite_name=sat.name or config.satellite_name,
         start_utc=start,

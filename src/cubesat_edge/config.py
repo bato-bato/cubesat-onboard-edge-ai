@@ -85,7 +85,13 @@ class DownlinkConfig(BaseModel):
         le=1.0,
         description="Ground-truth cloud fraction below which a scene is considered scientifically usable.",
     )
-    policy: Literal["no_filter", "heuristic", "edge_ai_priority"] = "edge_ai_priority"
+    policy: Literal[
+        "no_filter",
+        "heuristic",
+        "heuristic_priority",
+        "edge_ai_fifo",
+        "edge_ai_priority",
+    ] = "edge_ai_priority"
 
 
 class ProjectConfig(BaseModel):

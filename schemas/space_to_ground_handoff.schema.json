@@ -44,7 +44,8 @@
           "enum": [
             "downlink",
             "discard",
-            "dropped_buffer_overflow"
+            "dropped_buffer_overflow",
+            "buffered_pending"
           ],
           "title": "Onboard Decision",
           "type": "string"
@@ -53,7 +54,8 @@
           "enum": [
             "optical_ready",
             "sar_fallback",
-            "retry_capture"
+            "retry_capture",
+            "pending_downlink"
           ],
           "title": "Recommended Ground Action",
           "type": "string"
@@ -67,6 +69,8 @@
           "enum": [
             "no_filter",
             "heuristic",
+            "heuristic_priority",
+            "edge_ai_fifo",
             "edge_ai_priority"
           ],
           "title": "Policy",

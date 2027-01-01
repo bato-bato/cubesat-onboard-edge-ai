@@ -56,3 +56,25 @@ def test_real_norad_tle_ingestion() -> None:
     )
     assert len(res.passes) >= 3
     assert 750.0 <= res.mean_altitude_km <= 820.0
+
+
+def test_orbit_imaging_opportunities_flushes_active_tail_span() -> None:
+    # Find a known daytime Vietnam overpass and end a 1-day window right inside that overpass
+    cfg_full = OrbitConfig(duration_days=1, min_elevation_deg=10.0, altitude_km=550.0)
+    start_full = datetime(2026, 7, 1, 0, 0, 0, tzinfo=UTC)
+    res_full = simulate_hanoi_passes(cfg_full, start_utc=start_full)
+    assert len(res_full.imaging_opportunities) >= 1
+
+    # Shift start so the exact overpass falls at the very end of the 1-day window
+    opp_t = res_full.imaging_opportunities[0].timestamp_utc
+    from datetime import timedelta
+
+    from cubesat_edge.sim.orbit import build_sso_satellite
+
+    sat = build_sso_satellite(cfg_full, epoch_utc=start_full)
+    # Last sample in np.arange(0, 86400, step_seconds) is at start + 86400 - step_seconds,
+    # so this places the final grid timestamp exactly on opp_t (guaranteeing in_vn[-1] == True).
+    tail_start = opp_t - timedelta(days=1) + timedelta(seconds=cfg_full.step_seconds)
+    res_tail = simulate_hanoi_passes(cfg_full, start_utc=tail_start, satellite=sat)
+    assert len(res_tail.imaging_opportunities) >= 1
+    assert abs((res_tail.imaging_opportunities[-1].timestamp_utc - opp_t).total_seconds()) <= 180.0

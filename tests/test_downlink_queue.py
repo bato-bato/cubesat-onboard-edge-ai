@@ -79,3 +79,56 @@ def test_pareto_sweep_returns_all_thresholds() -> None:
     assert pts[0]["filter_false_discard_rate"] >= pts[2]["filter_false_discard_rate"]
     assert pts[0]["n_onboard_discarded"] >= pts[2]["n_onboard_discarded"]
     assert pts[2]["end_to_end_usable_yield"] == pytest.approx(1.0)
+
+
+def test_2x2_ablation_policies_and_buffered_pending_handoff_parity() -> None:
+    t0 = datetime(2026, 7, 1, 0, 0, 0, tzinfo=UTC)
+    # 3 captures fit inside 150 MB buffer, but pass only holds 1 scene (50 MB) -> 2 remain pending!
+    captures = [
+        CapturedScene("s_cloudy", t0 + timedelta(hours=1), (105.0, 20.0, 106.0, 21.0), 0.55, 0.55, 50.0),
+        CapturedScene("s_clear", t0 + timedelta(hours=2), (105.0, 20.0, 106.0, 21.0), 0.05, 0.05, 50.0),
+        CapturedScene("s_mid", t0 + timedelta(hours=3), (105.0, 20.0, 106.0, 21.0), 0.30, 0.30, 50.0),
+    ]
+    passes = [_make_pass(1, t0 + timedelta(hours=4), cap_mb=55.0)]
+
+    heur_fifo = simulate_downlink_mission(
+        captures, passes, policy="heuristic", model_variant="heur",
+        downlink_rate_mbps=2.0, onboard_buffer_mb=150.0,
+    )
+    heur_pq = simulate_downlink_mission(
+        captures, passes, policy="heuristic_priority", model_variant="heur",
+        downlink_rate_mbps=2.0, onboard_buffer_mb=150.0,
+    )
+    ai_fifo = simulate_downlink_mission(
+        captures, passes, policy="edge_ai_fifo", model_variant="ai",
+        downlink_rate_mbps=2.0, onboard_buffer_mb=150.0,
+    )
+
+    # FIFO transmits s_cloudy first; Priority Queue transmits s_clear first
+    assert heur_fifo.summary["usable_downlinked"] == 0
+    assert ai_fifo.summary["usable_downlinked"] == 0
+    assert heur_pq.summary["usable_downlinked"] == 1
+
+    # End-of-window buffered scenes must be labeled buffered_pending, NOT dropped_buffer_overflow
+    assert heur_pq.summary["n_buffer_overflow_dropped"] == 0
+    assert heur_pq.summary["n_remaining_in_buffer"] == 2
+    assert heur_pq.summary["usable_overflow_lost"] == 0
+    assert heur_pq.summary["usable_pending_in_buffer"] == 1
+
+    decisions = [r.onboard_decision for r in heur_pq.handoff_batch.records]
+    actions = [r.recommended_ground_action for r in heur_pq.handoff_batch.records]
+    assert decisions.count("dropped_buffer_overflow") == heur_pq.summary["n_buffer_overflow_dropped"]
+    assert decisions.count("buffered_pending") == heur_pq.summary["n_remaining_in_buffer"]
+    assert actions.count("pending_downlink") == 2
+
+    # Verify protocol_overhead is forwarded through sweep_mission_pareto
+    low_oh = sweep_mission_pareto(
+        captures, passes, policy="heuristic_priority", model_variant="heur",
+        thresholds=[0.60], protocol_overhead=0.0, onboard_buffer_mb=150.0,
+    )[0]
+    high_oh = sweep_mission_pareto(
+        captures, passes, policy="heuristic_priority", model_variant="heur",
+        thresholds=[0.60], protocol_overhead=0.75, onboard_buffer_mb=150.0,
+    )[0]
+    assert low_oh["n_downlinked"] >= high_oh["n_downlinked"]
+    assert high_oh["n_downlinked"] == 0

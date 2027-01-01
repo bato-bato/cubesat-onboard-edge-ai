@@ -14,7 +14,15 @@ from cubesat_edge.schemas.telemetry import (
 )
 from cubesat_edge.sim.orbit import GroundPass, compute_pass_budget_mb
 
-PolicyType = Literal["no_filter", "heuristic", "edge_ai_priority"]
+PolicyType = Literal[
+    "no_filter",
+    "heuristic",
+    "heuristic_priority",
+    "edge_ai_fifo",
+    "edge_ai_priority",
+]
+DecisionType = Literal["downlink", "discard", "dropped_buffer_overflow", "buffered_pending"]
+GroundActionType = Literal["optical_ready", "sar_fallback", "retry_capture", "pending_downlink"]
 
 
 @dataclass(frozen=True)
@@ -56,13 +64,18 @@ def simulate_downlink_mission(
 ) -> MissionReplayResult:
     """Simulate onboard cloud screening, finite flash buffer, and Hanoi pass downlinks.
 
-    Policies:
+    Policies (supporting full 2x2 detector x scheduling ablation):
       - `no_filter`: Enqueue every scene FIFO; drop incoming scene if buffer is full.
-      - `heuristic`: Filter scenes with `pred_cloud_frac >= threshold`; enqueue remaining FIFO.
-      - `edge_ai_priority`: Filter scenes with `pred_cloud_frac >= threshold`; maintain a
-        Clear-Scene Priority Queue (lowest `pred_cloud_frac` transmitted first; on buffer full,
-        evict the cloudiest buffered scene rather than dropping a clear capture).
+      - `heuristic` / `edge_ai_fifo`: Filter scenes with `pred_cloud_frac >= threshold`;
+        enqueue remaining scenes FIFO and drop incoming scenes if buffer is full.
+      - `heuristic_priority` / `edge_ai_priority`: Filter scenes with
+        `pred_cloud_frac >= threshold`; maintain a Clear-Scene Priority Queue (lowest
+        `pred_cloud_frac` transmitted first; on buffer full, evict the cloudiest buffered
+        scene rather than dropping a cleaner capture).
     """
+    use_filter = policy != "no_filter"
+    use_priority_queue = policy in ("heuristic_priority", "edge_ai_priority")
+
     ordered_captures = sorted(captures, key=lambda c: c.captured_at_utc)
     ordered_passes = sorted(passes, key=lambda p: p.aos_utc)
 
@@ -79,7 +92,7 @@ def simulate_downlink_mission(
     peak_buffer_mb = 0.0
 
     # Track per-scene outcomes
-    decisions: dict[str, tuple[Literal["downlink", "discard", "dropped_buffer_overflow"], str | None]] = {}
+    decisions: dict[str, tuple[DecisionType, str | None]] = {}
     downlinked_scenes: list[CapturedScene] = []
     discarded_scenes: list[CapturedScene] = []
     overflow_scenes: list[CapturedScene] = []
@@ -89,7 +102,7 @@ def simulate_downlink_mission(
         if ev_kind == 0:
             cap: CapturedScene = payload
             # Step 1: Onboard screening decision
-            if policy != "no_filter" and cap.pred_cloud_frac >= cloud_discard_threshold:
+            if use_filter and cap.pred_cloud_frac >= cloud_discard_threshold:
                 discarded_scenes.append(cap)
                 decisions[cap.scene_id] = ("discard", None)
                 continue
@@ -99,7 +112,7 @@ def simulate_downlink_mission(
                 buffer.append(cap)
                 buffer_used_mb += cap.scene_size_mb
             else:
-                if policy == "edge_ai_priority" and buffer:
+                if use_priority_queue and buffer:
                     # Evict the cloudiest buffered scene if the incoming scene is cleaner
                     worst_idx = int(np.argmax([s.pred_cloud_frac for s in buffer]))
                     if cap.pred_cloud_frac < buffer[worst_idx].pred_cloud_frac:
@@ -132,7 +145,7 @@ def simulate_downlink_mission(
             )
             remaining_mb = pass_budget_mb
 
-            if policy == "edge_ai_priority":
+            if use_priority_queue:
                 # Transmit cleanest scenes first during scarce ground-station contact
                 buffer.sort(key=lambda s: (s.pred_cloud_frac, s.captured_at_utc))
 
@@ -156,10 +169,10 @@ def simulate_downlink_mission(
                 }
             )
 
-    # Scenes still stuck in buffer after the 14-day window count as not yet downlinked
-    stuck_scenes = list(buffer)
-    for sc in stuck_scenes:
-        decisions[sc.scene_id] = ("dropped_buffer_overflow", None)
+    # Scenes still retained in flash buffer at the end of the 14-day window await future passes
+    pending_scenes = list(buffer)
+    for sc in pending_scenes:
+        decisions[sc.scene_id] = ("buffered_pending", None)
 
     # Compute mission-level metrics
     n_captured = len(ordered_captures)
@@ -169,8 +182,9 @@ def simulate_downlink_mission(
     usable_downlinked = sum(1 for c in downlinked_scenes if c.gt_cloud_frac <= usable_gt_threshold)
     unusable_downlinked = len(downlinked_scenes) - usable_downlinked
     usable_false_discarded = sum(1 for c in discarded_scenes if c.gt_cloud_frac <= usable_gt_threshold)
-    usable_overflow_lost = sum(
-        1 for c in (overflow_scenes + stuck_scenes) if c.gt_cloud_frac <= usable_gt_threshold
+    usable_overflow_lost = sum(1 for c in overflow_scenes if c.gt_cloud_frac <= usable_gt_threshold)
+    usable_pending_in_buffer = sum(
+        1 for c in pending_scenes if c.gt_cloud_frac <= usable_gt_threshold
     )
 
     downlinked_mb = sum(c.scene_size_mb for c in downlinked_scenes)
@@ -192,11 +206,13 @@ def simulate_downlink_mission(
     for cap in ordered_captures:
         dec, pass_id = decisions[cap.scene_id]
         if dec == "downlink":
-            action: Literal["optical_ready", "sar_fallback", "retry_capture"] = (
+            action: GroundActionType = (
                 "optical_ready" if cap.pred_cloud_frac < cloud_discard_threshold else "sar_fallback"
             )
         elif dec == "discard":
             action = "sar_fallback"
+        elif dec == "buffered_pending":
+            action = "pending_downlink"
         else:
             action = "retry_capture"
 
@@ -232,10 +248,11 @@ def simulate_downlink_mission(
         "n_downlinked": len(downlinked_scenes),
         "n_onboard_discarded": len(discarded_scenes),
         "n_buffer_overflow_dropped": len(overflow_scenes),
-        "n_remaining_in_buffer": len(stuck_scenes),
+        "n_remaining_in_buffer": len(pending_scenes),
         "usable_downlinked": usable_downlinked,
         "usable_false_discarded": usable_false_discarded,
         "usable_overflow_lost": usable_overflow_lost,
+        "usable_pending_in_buffer": usable_pending_in_buffer,
         "total_captured_mb": round(total_captured_mb, 2),
         "downlinked_mb": round(downlinked_mb, 2),
         "bandwidth_saved_pct": round(
@@ -269,6 +286,7 @@ def sweep_mission_pareto(
     model_variant: str,
     thresholds: list[float] | None = None,
     downlink_rate_mbps: float = 2.0,
+    protocol_overhead: float = 0.15,
     onboard_buffer_mb: float = 256.0,
     usable_gt_threshold: float = 0.35,
 ) -> list[dict[str, Any]]:
@@ -282,6 +300,7 @@ def sweep_mission_pareto(
             policy=policy,
             model_variant=model_variant,
             downlink_rate_mbps=downlink_rate_mbps,
+            protocol_overhead=protocol_overhead,
             onboard_buffer_mb=onboard_buffer_mb,
             cloud_discard_threshold=t,
             usable_gt_threshold=usable_gt_threshold,

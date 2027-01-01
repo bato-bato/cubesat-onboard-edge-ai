@@ -88,10 +88,26 @@ class SpaceToGroundHandoffRecord(BaseModel):
         description="[min_lon, min_lat, max_lon, max_lat] in WGS84 degrees.",
     )
     predicted_cloud_fraction: float = Field(..., ge=0.0, le=1.0)
-    onboard_decision: Literal["downlink", "discard", "dropped_buffer_overflow"]
-    recommended_ground_action: Literal["optical_ready", "sar_fallback", "retry_capture"]
+    onboard_decision: Literal[
+        "downlink",
+        "discard",
+        "dropped_buffer_overflow",
+        "buffered_pending",
+    ]
+    recommended_ground_action: Literal[
+        "optical_ready",
+        "sar_fallback",
+        "retry_capture",
+        "pending_downlink",
+    ]
     model_variant: str = Field(..., description="e.g. tiny_unet_int8_onnx")
-    policy: Literal["no_filter", "heuristic", "edge_ai_priority"]
+    policy: Literal[
+        "no_filter",
+        "heuristic",
+        "heuristic_priority",
+        "edge_ai_fifo",
+        "edge_ai_priority",
+    ]
     pass_id: str | None = Field(default=None, description="Assigned Hanoi downlink pass ID.")
 
     @model_validator(mode="after")

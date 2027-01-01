@@ -85,6 +85,10 @@ def degrade_l1c_patch(
         for c in range(channels):
             down = zoom(out[c], zoom=scale_down, order=1)
             up = zoom(down, zoom=scale_up, order=1)
+            if up.shape[0] < height or up.shape[1] < width:
+                pad_h = max(0, height - up.shape[0])
+                pad_w = max(0, width - up.shape[1])
+                up = np.pad(up, ((0, pad_h), (0, pad_w)), mode="edge")
             out[c] = up[:height, :width]
 
     # 3. Mild per-channel radiometric gain drift
